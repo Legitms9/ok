@@ -1,4 +1,47 @@
-# 🌐 Como ter Navegador (Firefox / Chromium) no GitHub Codespace
+# 🖥️ Como ter DESKTOP COMPLETO + Navegador no GitHub Codespace
+
+> **SIM, dá pra ter desktop por lá!** Você acessa um XFCE4 completo (igual Linux) direto pelo seu navegador, via porta do Codespace. Sem instalar nada no seu PC.
+
+---
+
+## ✅ OPÇÃO NOVA — Desktop Completo XFCE4 (Recomendado para você)
+
+Você vê a área de trabalho inteira, com menu iniciar, arquivos, terminal, e já com Chromium/Firefox aberto.
+
+### Passo 1 — Instalar (uma vez só):
+```bash
+bash scripts/instalar-desktop.sh
+```
+Demora 3-4 min na primeira vez (baixa o XFCE4).
+
+### Passo 2 — Abrir o desktop:
+```bash
+bash scripts/abrir-desktop.sh
+```
+Ou já em Full HD:
+```bash
+bash scripts/abrir-desktop.sh 1920x1080
+```
+
+Vai aparecer:
+```
+🖥️ CLIQUE PARA ACESSAR SEU DESKTOP:
+https://SEU-CODESPACE-6080.app.github.dev/vnc.html?autoconnect=1&resize=remote
+```
+**Clique e pronto — seu desktop Linux está no navegador!** 
+
+Se não ficar clicável: vá em **PORTS** (embaixo no VS Code) > ache porta `6080` > clique no 🌐.
+
+Dentro do desktop:
+- Menu XFCE no canto superior esquerdo
+- Terminal, Gerenciador de Arquivos (Thunar), navegador já aberto
+- Pode abrir VS Code, instalar apps com `sudo apt install`
+
+Para parar: `pkill -f Xvfb; pkill -f x11vnc`
+
+---
+
+# 🌐 Como ter Navegador (Firefox / Chromium) no GitHub Codespace (modo leve)
 
 Você pediu acesso remoto ao navegador no Codespace — aqui está o jeito mais simples que funciona 100%.
 
