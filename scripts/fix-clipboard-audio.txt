@@ -1,0 +1,32 @@
+DICAS EXTRAS - Melhorar Desktop Codespace
+
+1. CLIPBOARD (copiar/colar) copiar do seu PC e colar no desktop remoto:
+- No noVNC (6080), clique no ícone à esquerda (seta) > Clipboard
+- Cole seu texto lá e aperte Send, depois Ctrl+V dentro do desktop
+- Para o contrário: selecione no desktop > Ctrl+C > o texto vai pro clipboard lateral
+
+Se não funcionar, reinicie o desktop com clipboard forçado:
+p kill -f x11vnc  # na verdade pkill
+pkill -f x11vnc; pkill -f websockify
+bash scripts/abrir-desktop.sh
+
+2. ÁUDIO REAL (ouvir YouTube do desktop remoto no seu PC):
+Codespace não tem placa de som. Para ter áudio, precisa de:
+sudo apt install -y pulseaudio
+pulseaudio --start
+# E usar noVNC com áudio (KasmVNC) ou extensão do Chrome
+Alternativa leve: instale extensão "Audio over VNC" ou use no desktop o próprio YouTube no seu PC local, não no remoto.
+
+3. ARRASTAR ARQUIVOS:
+Não arrasta direto. Use:
+- No VS Code do Codespace, clique direito no arquivo > Download
+- Ou dentro do desktop Chrome, envie pro Google Drive / WeTransfer
+- Ou use comando no terminal do Codespace: cp /workspaces/ok/seu-arquivo.txt ~/Desktop/
+
+4. RESOLUÇÃO/ TELA CHEIA:
+bash scripts/abrir-desktop.sh 1920x1080   # Full HD
+bash scripts/abrir-desktop.sh 1280x800    # padrão
+
+5. ATALHOS NA ÁREA DE TRABALHO:
+Rodar: bash scripts/melhorar-desktop.sh
+Cria dois ícones na Área de Trabalho: Google Chrome e Reabrir Navegador (clique duplo pra abrir)
