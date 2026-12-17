@@ -75,7 +75,7 @@ fi
 sleep 2
 
 # Abre navegador dentro do desktop pra já deixar pronto
-for BIN in chromium-browser chromium google-chrome firefox-esr firefox; do
+for BIN in google-chrome google-chrome-stable chromium chromium-browser firefox-esr firefox; do
   if command -v $BIN &>/dev/null; then
     echo ">>> Abrindo $BIN dentro do desktop..."
     if [[ "$BIN" == *"chrome"* ]] || [[ "$BIN" == *"chromium"* ]]; then

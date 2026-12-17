@@ -19,9 +19,13 @@ detect_browser() {
     if command -v firefox-esr &>/dev/null; then echo "firefox-esr"; return; fi
     if command -v firefox &>/dev/null; then echo "firefox"; return; fi
   elif [ "$want" = "chromium" ] || [ "$want" = "chrome" ] || [ "$want" = "google-chrome" ]; then
-    if command -v chromium-browser &>/dev/null; then echo "chromium-browser"; return; fi
-    if command -v chromium &>/dev/null; then echo "chromium"; return; fi
     if command -v google-chrome &>/dev/null; then echo "google-chrome"; return; fi
+    if command -v google-chrome-stable &>/dev/null; then echo "google-chrome-stable"; return; fi
+    if command -v chromium-browser &>/dev/null; then
+      # ignora snap stub
+      if ! chromium-browser --help 2>&1 | grep -q "requires the chromium snap"; then echo "chromium-browser"; return; fi
+    fi
+    if command -v chromium &>/dev/null; then echo "chromium"; return; fi
     if command -v google-chrome-stable &>/dev/null; then echo "google-chrome-stable"; return; fi
   fi
   # auto-detect qualquer um
